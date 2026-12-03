@@ -5,6 +5,7 @@ import json
 def load_lang(lang_dir: str) -> dict:
     zh_CN_lang_file_path = os.path.join(lang_dir, 'zh_CN.json')
     en_US_lang_file_path = os.path.join(lang_dir, 'en_US.json')
+    zh_TW_lang_file_path = os.path.join(lang_dir, 'zh_TW.json')
 
     if not os.path.exists(zh_CN_lang_file_path):
         zh_CN = {
@@ -36,6 +37,22 @@ def load_lang(lang_dir: str) -> dict:
         }
         with open(en_US_lang_file_path, 'w', encoding='utf-8') as f:
             json_str = json.dumps(en_US, indent=4, ensure_ascii=False)
+            f.write(json_str)
+
+    if not os.path.exists(zh_TW_lang_file_path):
+        zh_TW = {
+            'form.textinput.label': '目前的動態光源刷新間隔',
+            'form.textinput.placeholder': '請輸入一個正整數...',
+            'form.submit_button': '重新載入',
+            'reload.message.fail': '表單解析錯誤，請按照提示正確填寫...',
+            'reload.message.success': '成功重新載入設定檔...',
+            'switch.message.fail_1': '你的主手上沒有物品...',
+            'switch.message.fail_2': '此物品不能切換至副手...',
+            'switch.message.fail_3': '以下物品可以切換至副手',
+            'switch.message.success': '成功將物品切換至副手...'
+        }
+        with open(zh_TW_lang_file_path, 'w', encoding='utf-8') as f:
+            json_str = json.dumps(zh_TW, indent=4, ensure_ascii=False)
             f.write(json_str)
 
     lang_data = {}
